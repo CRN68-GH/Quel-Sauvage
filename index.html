@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
+<title>Quel sauvage êtes-vous ? — Institut de Sauvagologie Comparée</title>
+<meta name="description" content="Protocole S.A.U.V.A.G.E. : classification multifactorielle en 11 axes, tempérament Heymans–Le Senne et animal réel le plus proche de votre profil.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quel sauvage êtes-vous ? — Institut de Sauvagologie Comparée">
+<meta property="og:description" content="Test caractérologique pseudo-scientifique en 33 questions : tempérament Heymans–Le Senne, onze axes et animal réel le plus proche.">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Quel sauvage êtes-vous ? — Institut de Sauvagologie Comparée">
+<meta name="twitter:description" content="Test caractérologique pseudo-scientifique en 33 questions : tempérament Heymans–Le Senne, onze axes et animal réel le plus proche.">
+<style>
+:root{
+  --cobalt:#0a2a8f; --cobalt2:#123bb5; --cobalt-dark:#061a5c;
+  --sapin:#0e5a3c; --sapin2:#12805a;
+  --paper:#fdfcff; --lav:#e6e2fb; --lav2:#cfc7f5; --indigo:#2b1e7a;
+  --ink:#171233; --muted:#4c4570; --gold:#c9a227; --red:#a31621;
+  --line:#b9b0e8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(90,130,255,.55), transparent 60%),
+    radial-gradient(900px 700px at -10% 30%, rgba(18,128,90,.35), transparent 55%),
+    linear-gradient(160deg,var(--cobalt2),var(--cobalt) 45%,var(--cobalt-dark));
+  min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+h1,h2,h3,.cooper{font-family:"Cooper Black","Cooper Std","Cooper BT",Georgia,serif; font-weight:900; letter-spacing:.01em}
+button{font-family:inherit; min-height:44px; cursor:pointer}
+a{color:var(--cobalt)}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 64px}
+.masthead{text-align:center;color:#fff;padding:26px 10px 8px;position:relative}
+.institut{letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;color:var(--lav2)}
+.masthead h1{font-size:clamp(2.2rem,7vw,4.3rem);line-height:1.02;margin:.25em 0 .15em;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.masthead .sub{font-style:italic;color:var(--lav);font-size:clamp(1rem,2.6vw,1.2rem);margin:0 auto;max-width:720px}
+.rule{display:flex;align-items:center;gap:14px;max-width:640px;margin:20px auto 0;color:var(--gold)}
+.rule::before,.rule::after{content:"";height:2px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.rule span{font-size:1.1rem}
+.card{
+  background:var(--paper);border-radius:18px;padding:clamp(20px,4vw,38px);
+  box-shadow:0 24px 60px rgba(2,8,50,.45), inset 0 0 0 1px rgba(43,30,122,.12);
+  margin-top:26px;position:relative;
+}
+.card.lav{background:linear-gradient(180deg,#f4f1ff,var(--lav))}
+.stamp{
+  position:absolute;top:18px;right:18px;transform:rotate(7deg);
+  border:3px double var(--red);color:var(--red);border-radius:8px;
+  padding:6px 10px;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:bold;opacity:.85;text-align:center;line-height:1.5;pointer-events:none;
+  background:rgba(255,255,255,.35)
+}
+.proto{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.card h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:.3em 0 .5em;color:var(--indigo)}
+.lead{font-size:1.08rem;line-height:1.65}
+.small{font-size:.92rem;color:var(--muted);line-height:1.6}
+.acronym{border:1px solid var(--line);background:#f6f3ff;border-radius:12px;padding:16px 18px;line-height:1.7}
+.acronym b{color:var(--cobalt)}
+.axes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:18px 0}
+.axis-chip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.45}
+.axis-chip b{display:block;color:var(--indigo)}
+.axis-chip span{font-size:.88rem;color:var(--muted)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(180deg,var(--sapin2),var(--sapin));color:#fff;border:none;
+  border-radius:999px;padding:14px 30px;font-size:1.05rem;font-weight:bold;
+  box-shadow:0 8px 22px rgba(14,90,60,.4);text-decoration:none;
+  transition:transform .15s ease, box-shadow .15s ease, opacity .15s;
+}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 26px rgba(14,90,60,.45)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--cobalt);border:2px solid var(--cobalt);box-shadow:none}
+.btn.ghost:hover:not(:disabled){background:var(--lav)}
+.center{text-align:center}
+.hidden{display:none !important}
+
+/* Quiz */
+.progress-wrap{margin-bottom:8px}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.progress{height:12px;background:var(--lav);border-radius:999px;overflow:hidden;border:1px solid var(--line);margin-top:8px}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sapin),var(--sapin2));border-radius:999px;transition:width .35s ease}
+.section-banner{
+  margin:22px 0 6px;padding:14px 18px;border-radius:12px;color:#fff;
+  background:linear-gradient(120deg,var(--indigo),var(--cobalt2));
+}
+.section-banner .num{letter-spacing:.28em;font-size:.7rem;text-transform:uppercase;color:var(--lav2)}
+.section-banner h3{margin:.15em 0 .2em;font-size:1.35rem}
+.section-banner p{margin:0;font-style:italic;color:var(--lav);font-size:.95rem;line-height:1.5}
+.qtype{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;color:var(--sapin);font-weight:bold;margin-top:26px}
+.question{font-size:clamp(1.25rem,3.4vw,1.6rem);line-height:1.45;color:var(--ink);margin:.35em 0 1em}
+.options{display:grid;gap:10px}
+.options.scale{grid-template-columns:repeat(5,1fr)}
+@media(max-width:640px){.options.scale{grid-template-columns:1fr}}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;
+  background:#fff;border:2px solid var(--line);border-radius:14px;
+  padding:15px 16px;font-size:1rem;line-height:1.5;color:var(--ink);
+  transition:border-color .15s, background .15s, transform .15s;
+}
+.opt:hover{border-color:var(--cobalt2);background:#f4f1ff}
+.opt .mark{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--lav2);
+  display:grid;place-items:center;font-size:.8rem;font-weight:bold;color:var(--cobalt);margin-top:1px;background:#fff
+}
+.options.scale .opt{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:16px 8px}
+.opt[aria-checked="true"]{border-color:var(--sapin);background:#e9f6ef;box-shadow:0 0 0 2px rgba(18,128,90,.25)}
+.opt[aria-checked="true"] .mark{background:var(--sapin);border-color:var(--sapin);color:#fff}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hint{font-size:.88rem;color:var(--muted);font-style:italic;margin-top:12px}
+
+/* Result */
+.verdict{text-align:center;padding:8px 4px 4px}
+.verdict .proto{color:var(--sapin)}
+.verdict h2{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.15;margin:.35em auto;max-width:820px}
+.latin{font-style:italic;font-size:1.15rem;color:var(--muted)}
+.code{
+  display:inline-block;margin-top:14px;background:var(--indigo);color:#fff;border-radius:999px;
+  padding:8px 18px;letter-spacing:.14em;font-size:.85rem
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel h3{margin:.1em 0 .6em;color:var(--indigo);font-size:1.25rem}
+.panel p{line-height:1.65;margin:.4em 0}
+.bar-row{margin:14px 0}
+.bar-head{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}
+.bar-head b{color:var(--indigo)}
+.bar-head .val{font-variant-numeric:tabular-nums;color:var(--muted)}
+.bar-poles{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);font-style:italic;margin-top:3px;gap:8px}
+.bar{position:relative;height:14px;background:linear-gradient(90deg,#d8d2f7,#f1efff 50%,#d8d2f7);border-radius:999px;border:1px solid var(--line);margin-top:5px}
+.bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--indigo);opacity:.55}
+.bar>i{position:absolute;top:2px;bottom:2px;border-radius:999px;background:linear-gradient(90deg,var(--cobalt2),var(--sapin2))}
+.interp{font-size:.9rem;color:var(--muted);line-height:1.55;margin-top:4px}
+.animal{
+  margin-top:22px;border-radius:20px;padding:clamp(22px,4vw,36px);color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(600px 300px at 90% 0%,rgba(201,162,39,.35),transparent 60%),
+             linear-gradient(135deg,var(--sapin),#083d28 70%);
+  box-shadow:0 20px 50px rgba(4,40,26,.45)
+}
+.animal .proto{color:#bfe8d2}
+.animal h3{font-size:clamp(1.9rem,5.5vw,3rem);margin:.25em 0 .1em;line-height:1.1}
+.animal .latin{color:#d7f2e3}
+.animal p{line-height:1.7;max-width:760px}
+.proximity{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0}
+.proximity .pct{font-size:2.6rem;font-family:"Cooper Black",Georgia,serif;color:#ffe9a8;line-height:1}
+.proximity .bar{flex:1;min-width:180px;background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.35)}
+.proximity .bar::after{display:none}
+.proximity .bar>i{left:0;background:linear-gradient(90deg,var(--gold),#ffe9a8)}
+.common{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.common div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:12px 14px;line-height:1.5;font-size:.95rem}
+.danger{letter-spacing:.2em;color:var(--red);font-size:1.05rem}
+.danger .off{color:var(--lav2)}
+dl.facts{margin:0}
+dl.facts dt{font-weight:bold;color:var(--indigo);margin-top:14px}
+dl.facts dd{margin:3px 0 0;line-height:1.65}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:var(--indigo);color:#fff;border-radius:999px;
+  padding:13px 24px;box-shadow:0 14px 34px rgba(0,0,0,.4);opacity:0;transition:.3s;z-index:20;
+  max-width:92vw;text-align:center
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+footer{color:var(--lav2);text-align:center;font-size:.88rem;line-height:1.7;padding:30px 12px 0;max-width:760px;margin:0 auto}
+footer .seal{font-size:1.6rem;color:var(--gold)}
+.legal-link{
+  background:none;border:none;color:var(--lav);font:inherit;font-size:.95rem;
+  text-decoration:underline;text-underline-offset:3px;padding:8px 10px;min-height:44px;
+}
+.legal-link:hover{color:#fff}
+.legal-link:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.modal-overlay{
+  position:fixed;inset:0;z-index:50;background:rgba(4,10,52,.72);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px 12px calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+}
+.modal-overlay.hidden{display:none !important}
+.modal{
+  background:linear-gradient(180deg,#fdfcff,#f4f1ff);color:var(--ink);
+  border-radius:18px;max-width:760px;width:100%;max-height:88dvh;overflow-y:auto;
+  padding:clamp(22px,4vw,38px);position:relative;
+  box-shadow:0 24px 60px rgba(2,8,50,.55), inset 0 0 0 1px rgba(43,30,122,.14);
+  -webkit-overflow-scrolling:touch;
+}
+.modal h2{font-size:clamp(1.45rem,4vw,2rem);margin:.25em 2.2em .4em 0;color:var(--indigo);line-height:1.2}
+.modal h3{font-size:1.12rem;margin:1.35em 0 .35em;color:var(--sapin)}
+.modal p{line-height:1.68;margin:.45em 0}
+.modal address{font-style:normal;line-height:1.68}
+.modal a{color:var(--cobalt2);overflow-wrap:anywhere}
+.modal .updated{margin-top:1.6em;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.modal-close{
+  position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;
+  border:2px solid var(--cobalt);background:#fff;color:var(--cobalt);
+  font-size:1.25rem;line-height:1;display:grid;place-items:center;
+}
+.modal-close:hover{background:var(--lav)}
+.modal-close:focus-visible,.modal .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.modal-actions{margin-top:22px;text-align:center}
+body.modal-open{overflow:hidden}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto !important}}
+@media(max-width:640px){.stamp{position:static;display:inline-block;transform:rotate(-2deg);margin-bottom:14px}}
+@media print{body{background:#fff}.btn,.actions,.toast{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="institut">Institut de Sauvagologie Comparée</div>
+    <h1>Quel sauvage<br>êtes-vous&nbsp;?</h1>
+    <p class="sub">Classification multifactorielle du spécimen humain, établie selon le protocole S.A.U.V.A.G.E. — avec le sérieux que requiert une matière aussi délicate.</p>
+    <div class="rule" aria-hidden="true"><span>❦</span></div>
+  </header>
+
+  <!-- ACCUEIL -->
+  <main id="screen-home" class="card">
+    <div class="stamp">Dossier<br>nº 2027-SVG</div>
+    <div class="proto">Protocole S.A.U.V.A.G.E.</div>
+    <h2>Notice à l’usage du spécimen volontaire</h2>
+    <p class="lead">L’Institut observe depuis de longues années une espèce répandue sur tous les continents, remarquable par sa propension à se croire civilisée : <em>l’humain</em>. Le présent protocole vise à déterminer, sans complaisance mais sans cruauté, <strong>quelle variété de sauvage</strong> se dissimule sous vos manières.</p>
+
+    <div class="acronym">
+      <b>S.A.U.V.A.G.E.</b> — <b>S</b>ystème d’<b>A</b>nalyse <b>U</b>niverselle des <b>V</b>ariétés d’<b>A</b>ttitudes, de <b>G</b>oûts et d’<b>É</b>cosystèmes.
+    </div>
+
+    <p class="lead">Votre profil sera mesuré sur <strong>onze axes</strong>. Les trois premiers — émotivité, activité, retentissement — déterminent votre tempérament de base selon la caractérologie de <strong>Heymans–Le Senne</strong>. Les huit suivants décrivent votre rapport à la tribu, vos valeurs, votre tolérance à l’incertitude (au sens de <strong>Hofstede</strong> et de son adaptation francophone par <strong>Bollinger</strong>), votre posture sociale et votre éthique sauvage.</p>
+
+    <div class="axes-grid" id="axes-preview"></div>
+
+    <p class="small">Précision de l’Institut : la « masculinité » et la « féminité » sont entendues ici au sens des valeurs culturelles décrites par Hofstede — conquête, réussite et reconnaissance d’un côté ; coopération, soin et harmonie de l’autre. Elles ne désignent en rien le sexe du répondant, que le protocole ignore avec une indifférence toute scientifique.</p>
+    <p class="small">Répondez spontanément, en pensant à votre comportement habituel plutôt qu’à l’image que vous souhaiteriez donner à la tribu. Il n’existe ni bonne ni mauvaise réponse : seulement des spécimens plus ou moins faciles à observer. En conclusion, l’Institut désignera <strong>l’animal réel le plus proche de votre profil</strong> — y compris, le cas échéant, parmi les espèces injustement méprisées, que nous réhabilitons ici avec un sérieux imperturbable.</p>
+
+    <p class="center" style="margin-top:26px">
+      <button class="btn" id="btn-start" type="button">Commencer l’observation →</button>
+    </p>
+    <p class="center small">33 questions · environ 5 minutes · aucun spécimen n’a été contraint de répondre</p>
+  </main>
+
+  <!-- QUESTIONNAIRE -->
+  <main id="screen-quiz" class="card hidden" aria-live="polite">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progress-label">Question 1 sur 33</span>
+        <span id="progress-section"></span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Progression du questionnaire" aria-valuemin="0" aria-valuemax="33" aria-valuenow="0" id="progressbar"><i id="progress-fill"></i></div>
+    </div>
+    <div class="section-banner" id="section-banner">
+      <div class="num" id="section-num"></div>
+      <h3 id="section-title"></h3>
+      <p id="section-desc"></p>
+    </div>
+    <div class="qtype" id="q-type"></div>
+    <p class="question" id="q-text"></p>
+    <div class="options" id="q-options" role="radiogroup" aria-label="Choix de réponse"></div>
+    <p class="hint" id="q-hint"></p>
+    <div class="nav-row">
+      <button class="btn ghost" id="btn-back" type="button">← Question précédente</button>
+      <button class="btn" id="btn-next" type="button" disabled>Continuer →</button>
+    </div>
+  </main>
+
+  <!-- RÉSULTAT -->
+  <main id="screen-result" class="card hidden"></main>
+
+  <footer>
+    <div class="seal" aria-hidden="true">✦</div>
+    <p>Protocole de divertissement pseudo-scientifique. Les résultats ne constituent ni un diagnostic psychologique, ni une classification officielle de l’espèce humaine. Toute ressemblance avec un spécimen réel serait, en revanche, hautement probable.</p>
+    <p>Institut de Sauvagologie Comparée — Département des spécimens volontaires.</p>
+    <p><button class="legal-link" id="btn-legal" type="button" aria-haspopup="dialog">Mentions légales · Vie privée · © 2026 CRN68</button></p>
+  </footer>
+</div>
+
+<div class="modal-overlay hidden" id="legal-overlay">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="legal-title" id="legal-modal">
+    <button class="modal-close" id="btn-legal-close" type="button" aria-label="Fermer les mentions légales">✕</button>
+    <div class="proto">Institut de Sauvagologie Comparée — Registre officiel</div>
+    <h2 id="legal-title">Mentions légales, vie privée et propriété intellectuelle</h2>
+
+    <h3>Éditeur</h3>
+    <p>Site personnel et non commercial, édité à titre non professionnel sous la signature <strong>CRN68</strong>.</p>
+    <p>Conformément à l’article 1-1, II, de la loi nº&nbsp;2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique (LCEN), l’éditeur conserve l’anonymat public&nbsp;: aucun nom, adresse, numéro de téléphone ni courriel personnel n’est publié sur ce site. Les éléments d’identification personnelle de l’éditeur ont été communiqués à l’hébergeur, qui les tient à la disposition de l’autorité judiciaire dans les conditions prévues par la loi.</p>
+
+    <h3>Signalement, correction et droit de réponse</h3>
+    <p>L’éditeur ne souhaite pas être contacté directement&nbsp;: aucune adresse de contact personnelle n’est mise à disposition des visiteurs.</p>
+    <p>Conformément à l’article 1-1, III, de la LCEN, toute demande de correction, d’exercice du droit de réponse ou de signalement concernant le contenu de ce site doit être adressée à l’hébergeur, qui la transmet sans délai à l’éditeur. La demande doit préciser le passage contesté, la correction souhaitée et les éléments vérifiables à l’appui.</p>
+    <p>Signalement d’un abus&nbsp;: <a href="https://github.com/contact/report-abuse" target="_blank" rel="noopener noreferrer">github.com/contact/report-abuse</a><br>
+    Atteinte au droit d’auteur&nbsp;: <a href="https://github.com/contact/dmca" target="_blank" rel="noopener noreferrer">github.com/contact/dmca</a></p>
+
+    <h3>Hébergement</h3>
+    <p>Ce site est hébergé par le service GitHub Pages.</p>
+    <address>
+      GitHub, Inc.<br>
+      88 Colin P. Kelly Jr. St.<br>
+      San Francisco, CA 94107<br>
+      États-Unis
+    </address>
+    <address style="margin-top:12px">
+      GitHub B.V.<br>
+      Prins Bernhardplein 200<br>
+      1097JB Amsterdam<br>
+      Pays-Bas
+    </address>
+
+    <h3>Vie privée</h3>
+    <p>Les réponses au test sont traitées uniquement dans le navigateur du visiteur. Le site ne les transmet à aucun serveur, ne les conserve pas et ne les associe à aucune identité.</p>
+    <p>Le site ne dépose aucun cookie, n’utilise aucun traceur, aucune mesure d’audience, aucun formulaire et aucun stockage local ou de session.</p>
+    <p>Comme pour tout site hébergé sur GitHub Pages, GitHub peut journaliser l’adresse IP des visiteurs pour des raisons de sécurité. Pour en savoir plus, consulter la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">déclaration de confidentialité de GitHub</a>.</p>
+
+    <h3>Propriété intellectuelle</h3>
+    <p>© 2026 CRN68 — Concept, textes et protocole «&nbsp;Quel sauvage êtes-vous&nbsp;?&nbsp;».</p>
+    <p>Le partage du lien du site et de son propre résultat est autorisé. La reproduction ou l’adaptation du test sans autorisation préalable est interdite, hors courtes citations accompagnées de la mention de la source.</p>
+
+    <h3>Nature du protocole</h3>
+    <p>Protocole de divertissement pseudo-scientifique et humoristique, sans valeur de diagnostic psychologique. Les profils et verdicts relèvent d’une classification humoristique et subjective. Toute ressemblance avec un spécimen réel serait, en revanche, hautement probable.</p>
+
+    <p class="updated">Dernière mise à jour&nbsp;: 24 décembre 2026.</p>
+    <div class="modal-actions">
+      <button class="btn" id="btn-legal-ok" type="button">Fermer et reprendre l’observation</button>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============ Axes ============ */
+var AXES = [
+ {id:"E",  name:"Émotivité", neg:"faible émotivité", pos:"forte émotivité",
+  negTxt:"Les imprévus glissent sur vous comme la pluie sur un plumage bien huilé.",
+  midTxt:"Vous réagissez, sans que chaque incident devienne une affaire d’État tribal.",
+  posTxt:"Un incident mineur peut mobiliser votre attention bien au-delà de son importance objective : votre système d’alerte est d’une sensibilité remarquable."},
+ {id:"A",  name:"Activité", neg:"faible activité", pos:"forte activité",
+  negTxt:"Vous laissez volontiers les obstacles se dissoudre d’eux-mêmes ; la patience est votre stratégie.",
+  midTxt:"Vous agissez lorsque l’action s’impose, sans courir après chaque obstacle.",
+  posTxt:"Devant un obstacle, vous agissez : relancer, contourner, forcer le passage — l’immobilité vous est presque physiquement pénible."},
+ {id:"R",  name:"Retentissement", neg:"primaire : l’impression passe vite", pos:"secondaire : l’impression dure",
+  negTxt:"Primaire : l’impression passe vite, la dispute d’hier est déjà de la préhistoire.",
+  midTxt:"Vous retenez l’essentiel sans tenir un registre exhaustif des précédents.",
+  posTxt:"Secondaire : les remarques anciennes continuent d’influencer vos décisions présentes ; votre mémoire des précédents est un instrument de précision."},
+ {id:"S",  name:"Sociabilité", neg:"introversion", pos:"extraversion",
+  negTxt:"Votre grotte est un sanctuaire : la solitude vous recharge, la grande réunion de tribu vous épuise.",
+  midTxt:"Vous alternez meute et retraite selon la saison, avec un sens certain de l’équilibre.",
+  posTxt:"La tribu vous redonne de l’énergie : seul trop longtemps, vous dépérissez comme une plante sans lumière."},
+ {id:"M",  name:"Masculinité / féminité (Hofstede)", neg:"coopération, soin, harmonie", pos:"conquête, réussite, reconnaissance",
+  negTxt:"Pôle « féminité » au sens de Hofstede : coopération, soin et qualité des relations priment sur la désignation d’un vainqueur.",
+  midTxt:"Vous arbitrez entre résultat et harmonie selon les circonstances, sans dogme apparent.",
+  posTxt:"Pôle « masculinité » au sens de Hofstede : réussite, assertivité et reconnaissance comptent davantage que préserver l’harmonie du groupe."},
+ {id:"U",  name:"Contrôle de l’incertitude", neg:"tolérance à l’ambiguïté", pos:"besoin de règles et de prévisibilité",
+  negTxt:"L’ambiguïté vous stimule : les plans imprévus sont pour vous un territoire de chasse, non une menace.",
+  midTxt:"Vous aimez un cadre, à condition qu’il laisse des ouvertures pour improviser.",
+  posTxt:"Une situation sans règles claires vous inquiète davantage qu’elle ne vous stimule : la prévisibilité est votre abri."},
+ {id:"I",  name:"Insolence", neg:"déférence", pos:"impertinence affichée",
+  negTxt:"Même en désaccord, vous veillez à ne jamais faire perdre la face à l’autorité publiquement.",
+  midTxt:"Vous savez piquer lorsque la situation l’exige, sans en faire un sport quotidien.",
+  posTxt:"Il vous arrive de répondre à une remarque autoritaire par une impertinence, même en sachant qu’elle peut vous coûter cher. L’Institut note : il ne s’agit pas de scepticisme, mais bien d’insolence caractérisée."},
+ {id:"AR", name:"Arrogance", neg:"humilité", pos:"sentiment de supériorité",
+  negTxt:"Vous reconnaissez volontiers qu’un autre peut être plus compétent que vous, même sur votre terrain.",
+  midTxt:"Vous connaissez votre valeur sans éprouver le besoin de la rappeler à la tribu chaque matin.",
+  posTxt:"Être dirigé par quelqu’un que vous jugez moins compétent vous est difficilement supportable, et la tribu, paraît-il, devrait s’en apercevoir."},
+ {id:"AG", name:"Agressivité", neg:"pacifisme", pos:"combativité",
+  negTxt:"Même provoqué, vous cherchez presque toujours une issue sans affrontement.",
+  midTxt:"Vous défendez votre territoire, de préférence par la parole plutôt que par la charge.",
+  posTxt:"Si l’on empiète sur votre territoire, vous préférez une confrontation nette à une longue diplomatie."},
+ {id:"F",  name:"Franchise", neg:"hypocrisie ou masque social", pos:"franchise",
+  negTxt:"Vous savez complimenter avec conviction même en pensant exactement le contraire : le masque social est chez vous un art consommé.",
+  midTxt:"Vous dosez vérité et diplomatie selon l’auditoire, comme tout spécimen socialisé.",
+  posTxt:"Vous préférez une vérité désagréable à un compliment que vous ne pensez pas."},
+ {id:"P",  name:"Fair-play", neg:"tricherie opportuniste", pos:"loyauté aux règles du jeu",
+  negTxt:"Une règle absurde que personne ne peut découvrir vous semble, disons, négociable.",
+  midTxt:"Vous respectez les règles du jeu, sauf peut-être lorsque le jeu lui-même est truqué.",
+  posTxt:"Même sans témoin, vous refuseriez de gagner en trichant : votre loyauté aux règles est d’une constance rare."}
+];
+var AX = {}; AXES.forEach(function(a,i){AX[a.id]=i;});
+
+var SECTIONS = [
+ {num:"Section I", title:"Tempérament de base", desc:"Émotivité, activité, retentissement : la charpente caractérologique du spécimen, selon Heymans–Le Senne. L’Institut vous observe sans vous toucher."},
+ {num:"Section II", title:"Rapport à la tribu et au monde", desc:"Sociabilité, valeurs, incertitude : comment le spécimen se situe parmi les siens et face à l’inconnu."},
+ {num:"Section III", title:"Posture sociale", desc:"Insolence, arrogance, agressivité : la manière dont le spécimen tient sa place — ou la prend."},
+ {num:"Section IV", title:"Éthique sauvage", desc:"Franchise et fair-play : ce que le spécimen fait lorsque personne ne regarde. Moment délicat de l’observation."}
+];
+
+/* ============ Questions (questionnaire validé) ============ */
+/* type "s" : énoncé, axis, rev (inversé). type "c" : situation, options [{t, s:{axis:points}}] */
+var QUESTIONS = [
+ {sec:0,type:"s",axis:"E",rev:false,t:"Un incident mineur peut mobiliser mon attention bien au-delà de son importance objective."},
+ {sec:0,type:"s",axis:"E",rev:true, t:"Je reste généralement calme lorsqu’un imprévu contrarie mes plans."},
+ {sec:0,type:"c",t:"On vous annonce à la dernière minute un changement complet de programme. Votre première réaction ?",opts:[
+   {t:"Je ressens immédiatement une vague d’irritation ou d’inquiétude.",s:{E:2}},
+   {t:"Je cherche d’abord à comprendre ce qui s’est passé.",s:{E:-1}},
+   {t:"Je m’adapte sans y penser davantage.",s:{E:-2}},
+   {t:"Je fais semblant que tout va bien, mais je rumine ensuite.",s:{E:1,R:1,F:-1}}]},
+ {sec:0,type:"s",axis:"A",rev:false,t:"Lorsqu’un obstacle apparaît, je préfère agir immédiatement plutôt qu’attendre qu’il disparaisse."},
+ {sec:0,type:"s",axis:"A",rev:true, t:"Je remets volontiers les tâches pénibles au lendemain, même lorsqu’elles sont simples."},
+ {sec:0,type:"c",t:"Un projet important est bloqué parce qu’une personne ne répond pas. Que faites-vous ?",opts:[
+   {t:"Je relance, je contourne l’obstacle ou je trouve une autre voie.",s:{A:2}},
+   {t:"J’attends encore un peu : les choses finissent souvent par se débloquer.",s:{A:-1}},
+   {t:"Je passe à autre chose et j’oublie provisoirement le projet.",s:{A:-2,R:-1}},
+   {t:"Je rumine longuement sans parvenir à décider.",s:{A:-1,E:1,R:1}}]},
+ {sec:0,type:"s",axis:"R",rev:false,t:"Certaines remarques anciennes continuent d’influencer mes décisions présentes."},
+ {sec:0,type:"s",axis:"R",rev:true, t:"Après une dispute, j’oublie vite les paroles échangées et je passe à autre chose."},
+ {sec:0,type:"c",t:"Un ami annule sans explication un rendez-vous auquel vous teniez beaucoup. Que se passe-t-il ensuite ?",opts:[
+   {t:"Le lendemain, je n’y pense presque plus.",s:{R:-2}},
+   {t:"Je m’en souviens, mais une explication sincère suffit à clore l’incident.",s:{R:0,F:1}},
+   {t:"Je consigne l’événement dans mon registre mental des précédents.",s:{R:2}},
+   {t:"Je prépare une réponse proportionnée, à appliquer le moment venu.",s:{R:2,AG:1}}]},
+
+ {sec:1,type:"s",axis:"S",rev:false,t:"Après une journée de solitude, retrouver ma tribu me redonne de l’énergie."},
+ {sec:1,type:"s",axis:"S",rev:true, t:"Je préfère approfondir une conversation avec une seule personne plutôt que participer à une grande réunion de tribu."},
+ {sec:1,type:"c",t:"Un week-end entièrement libre apparaît soudain dans votre calendrier. Votre instinct ?",opts:[
+   {t:"Organiser une grande réunion de tribu.",s:{S:2}},
+   {t:"Voir quelques proches choisis avec soin.",s:{S:1}},
+   {t:"Partir seul explorer un territoire nouveau.",s:{S:-1,U:-1}},
+   {t:"Rester dans ma grotte et défendre farouchement mon silence.",s:{S:-2}}]},
+ {sec:1,type:"s",axis:"M",rev:false,t:"Réussir et être reconnu comptent davantage pour moi que préserver l’harmonie du groupe."},
+ {sec:1,type:"s",axis:"M",rev:true, t:"Dans un groupe, préserver la qualité des relations compte davantage que désigner un vainqueur."},
+ {sec:1,type:"c",t:"Votre équipe doit choisir une méthode de travail. Quel critère doit dominer ?",opts:[
+   {t:"L’efficacité et le résultat, même si quelques susceptibilités sont froissées.",s:{M:2}},
+   {t:"La décision du membre le plus compétent, sans perdre de temps.",s:{M:1}},
+   {t:"Une solution acceptable pour le plus grand nombre.",s:{M:-1}},
+   {t:"La protection des membres les plus fragiles du groupe.",s:{M:-2}}]},
+ {sec:1,type:"s",axis:"U",rev:false,t:"Une situation dépourvue de règles claires m’inquiète davantage qu’elle ne me stimule."},
+ {sec:1,type:"s",axis:"U",rev:true, t:"Les plans imprévus et les situations ambiguës stimulent ma créativité."},
+ {sec:1,type:"c",t:"Un formulaire administratif de quatorze pages vient d’être déposé dans votre habitat. Votre première réaction ?",opts:[
+   {t:"Je le remplis méthodiquement, annexes comprises.",s:{U:2,A:1,P:1}},
+   {t:"Je cherche la faille réglementaire qui me permettra de l’éviter.",s:{U:-1,P:-1}},
+   {t:"Je conteste publiquement son existence.",s:{U:-1,I:2,F:1}},
+   {t:"Je le range dans un endroit sûr et j’attends la prochaine saison.",s:{U:1,A:-2}}]},
+
+ {sec:2,type:"s",axis:"I",rev:false,t:"Il m’arrive de répondre à une remarque autoritaire par une impertinence, même si je sais qu’elle peut me coûter cher."},
+ {sec:2,type:"s",axis:"I",rev:true, t:"Même lorsque je désapprouve une autorité, je veille à ne jamais lui faire perdre la face publiquement."},
+ {sec:2,type:"c",t:"Votre supérieur vous attribue publiquement une erreur commise par quelqu’un d’autre. Que faites-vous ?",opts:[
+   {t:"Je rectifie calmement, preuves à l’appui.",s:{I:-1,F:2}},
+   {t:"Je laisse passer sur le moment et je règle l’affaire en privé.",s:{I:-2,F:-1}},
+   {t:"Je réponds : « Votre confiance dans cette erreur est admirable. »",s:{I:2,F:1}},
+   {t:"Je souris, je note tout, et je reviendrai avec un dossier complet.",s:{I:0,R:2,F:-1}}]},
+ {sec:2,type:"s",axis:"AR",rev:false,t:"Je supporte difficilement d’être dirigé par quelqu’un que je juge moins compétent que moi."},
+ {sec:2,type:"s",axis:"AR",rev:true, t:"Je reconnais volontiers qu’une autre personne peut être plus compétente que moi, même dans un domaine que je connais bien."},
+ {sec:2,type:"c",t:"Un membre de votre tribu propose devant le groupe une idée que vous jugez médiocre. Votre réaction ?",opts:[
+   {t:"Je cherche d’abord ce qu’elle peut contenir de valable.",s:{AR:-2}},
+   {t:"Je présente une autre solution et je laisse le groupe comparer.",s:{AR:-1,F:1}},
+   {t:"Je lui explique lentement, comme à un jeune spécimen égaré.",s:{AR:2,I:1}},
+   {t:"Je le laisse échouer : l’expérience lui apprendra qui avait raison.",s:{AR:2,AG:1,M:1}}]},
+ {sec:2,type:"s",axis:"AG",rev:false,t:"Si l’on empiète sur mon territoire, je préfère une confrontation nette à une longue diplomatie."},
+ {sec:2,type:"s",axis:"AG",rev:true, t:"Même provoqué, je cherche presque toujours une issue sans affrontement."},
+ {sec:2,type:"c",t:"Quelqu’un vous bouscule, prend votre place et semble s’en amuser. Que faites-vous ?",opts:[
+   {t:"Je laisse passer : le territoire ne vaut pas une bataille.",s:{AG:-2}},
+   {t:"Je signale calmement le problème et je demande réparation.",s:{AG:-1,F:1}},
+   {t:"J’exige des excuses immédiates, sans élever la voix.",s:{AG:1,AR:1}},
+   {t:"Je riposte sur-le-champ, verbalement ou physiquement selon les circonstances.",s:{AG:2,E:1}}]},
+
+ {sec:3,type:"s",axis:"F",rev:false,t:"Je préfère une vérité désagréable à un compliment que je ne pense pas."},
+ {sec:3,type:"s",axis:"F",rev:true, t:"Je sais complimenter quelqu’un avec conviction même lorsque je pense exactement le contraire."},
+ {sec:3,type:"c",t:"Un ami vous demande votre avis sur un projet que vous jugez franchement mauvais. Que répondez-vous ?",opts:[
+   {t:"Je lui dis ce que je pense, avec le plus de tact possible.",s:{F:2,M:-1}},
+   {t:"Je manifeste un enthousiasme que je ne ressens pas.",s:{F:-2}},
+   {t:"J’évite le sujet et je parle de la météo, des saisons ou des migrations.",s:{F:-1}},
+   {t:"Je critique le projet publiquement, avec humour mais sans ménagement.",s:{F:2,I:1,AG:1}}]},
+ {sec:3,type:"s",axis:"P",rev:false,t:"Même sans témoin, je refuserais de gagner en trichant."},
+ {sec:3,type:"s",axis:"P",rev:true, t:"Si une règle est absurde et que personne ne peut le découvrir, la contourner me semble acceptable."},
+ {sec:3,type:"c",t:"Une erreur d’arbitrage, de caisse ou d’administration vous donne soudain un avantage immérité. Que faites-vous ?",opts:[
+   {t:"Je signale l’erreur et je renonce à l’avantage.",s:{P:2,F:1}},
+   {t:"Je profite de l’avantage en silence.",s:{P:-2,F:-1}},
+   {t:"Je partage l’avantage avec les autres membres de la tribu.",s:{P:-1,M:-1}},
+   {t:"Je dénonce publiquement le système qui a permis cette erreur.",s:{P:1,I:1,F:1}}]}
+];
+var SCALE = ["Pas du tout moi","Plutôt pas moi","Cela dépend de la saison","Plutôt moi","Tout à fait moi"];
+
+/* ============ Tempéraments Heymans–Le Senne ============ */
+/* clé : E(+/-) A(+/-) R(+ = secondaire / - = primaire) */
+var TEMPERAMENTS = {
+ "+--":{name:"nerveux", latin:"nervosus",
+   desc:"Émotivité forte, activité faible, retentissement primaire. Le spécimen vibre vite, agit peu et oublie presque aussi vite : un système d’alerte raffiné, monté sur un moteur économe.",
+   habitat:"Un habitat à stimulations dosées, loin des réunions interminables, avec une issue de secours toujours visible.",
+   cri:"« Et si… ? » — prononcé à intervalles réguliers, avec une conviction croissante."},
+ "+-+":{name:"sentimental", latin:"sentimentalis",
+   desc:"Émotivité forte, activité faible, retentissement secondaire. Le spécimen ressent profondément, agit avec parcimonie et conserve chaque impression comme une pièce de collection.",
+   habitat:"Un intérieur feutré, des souvenirs classés, quelques proches triés sur le volet.",
+   cri:"Un soupir long, chargé de références anciennes que la tribu a depuis longtemps oubliées."},
+ "++-":{name:"colérique", latin:"cholericus",
+   desc:"Émotivité forte, activité forte, retentissement primaire. Le spécimen explose, agit, puis passe à autre chose avec une rapidité qui déconcerte son entourage.",
+   habitat:"Tout territoire où les choses bougent ; l’inaction y est considérée comme une provocation.",
+   cri:"Un éclat bref et sonore, suivi — c’est là le prodige — d’un calme presque total."},
+ "+++":{name:"passionné", latin:"passionatus",
+   desc:"Émotivité forte, activité forte, retentissement secondaire. Le spécimen ressent, agit et n’oublie rien : combinaison que l’Institut qualifie de « hautement inflammable, mais durable ».",
+   habitat:"Un territoire conquis de haute lutte, défendu avec mémoire et méthode.",
+   cri:"« Je n’ai pas oublié. » — et, fait remarquable, c’est exact."},
+ "-+-":{name:"sanguin", latin:"sanguinus",
+   desc:"Émotivité faible, activité forte, retentissement primaire. Le spécimen agit beaucoup, s’émeut peu et tourne les pages à une vitesse enviable.",
+   habitat:"Là où se trouvent les autres, le mouvement et, si possible, un bon repas.",
+   cri:"« On y va ! » — avant même de savoir où."},
+ "-++":{name:"flegmatique", latin:"phlegmaticus",
+   desc:"Émotivité faible, activité forte, retentissement secondaire. Le spécimen avance avec régularité, sans éclat ni oubli : la force tranquille, version laboratoire.",
+   habitat:"Un atelier bien rangé, des habitudes solides, des projets menés à terme.",
+   cri:"« C’est prévu. » — et, fait plus remarquable encore, ça l’est."},
+ "---":{name:"amorphe", latin:"amorphus",
+   desc:"Émotivité faible, activité faible, retentissement primaire. Le spécimen conserve son énergie avec une rigueur que l’Institut peine à distinguer de la sagesse.",
+   habitat:"Un hamac, un fauteuil, ou tout dispositif permettant une horizontalité prolongée.",
+   cri:"« On verra demain. » — demain étant, chez ce spécimen, une notion élastique."},
+ "--+":{name:"apathique", latin:"apathicus",
+   desc:"Émotivité faible, activité faible, retentissement secondaire. Le spécimen observe de loin, bouge peu, mais enregistre tout : un sismographe en mode économie d’énergie.",
+   habitat:"Un poste d’observation discret, à l’écart des grandes migrations sociales.",
+   cri:"Un silence éloquent, parfois ponctué d’une remarque d’une précision troublante."}
+};
+
+/* ============ Bibliothèque animale (24 espèces) ============ */
+/* vecteur sur [E,A,R,S,M,U,I,AR,AG,F,P], de -100 à +100 */
+var ANIMALS = [
+ {name:"le loup", latin:"Canis lupus", v:[20,60,40,70,60,20,10,20,60,60,70],
+  desc:"Animal de meute loyal et territorial, qui chasse en groupe, respecte une hiérarchie et défend les siens sans détour. L’Institut souligne que le loup, contrairement à sa réputation, est surtout un remarquable organisateur familial."},
+ {name:"le renard", latin:"Vulpes vulpes", v:[0,60,50,-20,50,-70,50,30,10,-60,-60],
+  desc:"Solitaire adaptable, opportuniste et d’une prudence légendaire : il contourne l’obstacle plutôt qu’il ne l’affronte, et ne signe jamais un formulaire sans en avoir lu les failles."},
+ {name:"le corbeau", latin:"Corvus corax", v:[10,60,80,-10,30,-60,70,50,20,40,-30],
+  desc:"Mémoire durable, curiosité insatiable et insolence contrôlée : le corbeau reconnaît les visages, se souvient des mauvais traitements et semble prendre un plaisir certain à déjouer les plans des autres espèces."},
+ {name:"la chouette hulotte", latin:"Strix aluco", v:[-50,-30,70,-90,-30,30,-20,0,40,40,50],
+  desc:"Observatrice nocturne et territoriale, elle voit dans l’obscurité ce que la tribu diurne ne soupçonne même pas. Son silence n’est pas de l’absence : c’est de la surveillance."},
+ {name:"le castor", latin:"Castor fiber", v:[-30,70,40,30,-50,80,-30,-30,-40,40,70],
+  desc:"Bâtisseur méthodique et coopératif : il aménage son territoire, entretient ses ouvrages et transforme un cours d’eau chaotique en infrastructure durable. Le fonctionnaire que la nature nous envie."},
+ {name:"la loutre", latin:"Lutra lutra", v:[40,70,-40,80,-60,-50,30,-20,-20,50,40],
+  desc:"Joueuse, sociable et d’une agilité réjouissante : elle transforme la survie en partie de glissade et oublie les contrariétés à la vitesse du courant."},
+ {name:"le sanglier", latin:"Sus scrofa", v:[60,70,30,-30,50,0,40,20,90,80,20],
+  desc:"Direct, territorial et peu porté sur la diplomatie : lorsqu’on empiète sur son territoire, il charge — sans rancune durable, mais sans ambiguïté non plus."},
+ {name:"le chat domestique", latin:"Felis catus", v:[10,-30,30,-80,50,-50,70,90,30,10,-50],
+  desc:"Indépendant, insolent à ses heures et convaincu, non sans arguments, que l’habitat lui appartient et que la tribu humaine y est tolérée. L’Institut n’a pas réussi à le contredire."},
+ {name:"la tortue", latin:"Testudo hermanni", v:[-70,-70,70,-60,-40,60,-40,-40,-70,30,60],
+  desc:"Lenteur assumée, longévité scandaleuse et mémoire des saisons : elle a vu passer bien des agités et compte bien en voir passer d’autres."},
+ {name:"le dauphin", latin:"Delphinus delphis", v:[30,70,-30,90,-50,-40,20,-10,-30,60,50],
+  desc:"Sociable, joueur et coopératif, il communique sans relâche et semble considérer le groupe comme un terrain de jeu permanent. Son sourire est peut-être un masque ; l’Institut n’a pas tranché."},
+ {name:"le suricate", latin:"Suricata suricatta", v:[50,70,10,90,-40,50,10,-10,30,50,70],
+  desc:"Sentinelle vigilante d’une tribu soudée : pendant que les autres vaquent, il surveille l’horizon et donne l’alerte. L’altruisme, chez lui, est une fonction tournante."},
+ {name:"le paon", latin:"Pavo cristatus", v:[50,40,20,70,90,-20,40,95,30,-20,-10],
+  desc:"Il déploie, il parade, il occupe la scène avec une assurance que l’Institut qualifie d’« ornementale ». La reconnaissance n’est pas pour lui un supplément : c’est le programme."},
+ {name:"l’éléphant", latin:"Loxodonta africana", v:[20,10,90,70,-70,30,-20,-20,10,50,80],
+  desc:"Mémoire prodigieuse, vie sociale riche et soin des plus fragiles : la matriarche guide la tribu en se souvenant des points d’eau d’il y a trente ans. Le retentissement secondaire, à l’état pur."},
+ {name:"l’albatros", latin:"Diomedea exulans", v:[-30,40,60,-80,10,-80,-10,0,-40,40,50],
+  desc:"Voyageur solitaire des immensités, il parcourt des milliers de kilomètres sans carte ni réunion de coordination, et revient pourtant au même nid, des années plus tard."},
+ {name:"le vautour", latin:"Gyps fulvus", v:[-70,-50,30,-40,0,-40,-40,-40,-70,0,-70],
+  desc:"Espèce injustement méprisée, que l’Institut réhabilite solennellement : le vautour est un patient économe, qui plane sans effort, attend son heure et rend à l’écosystème un service d’assainissement irremplaçable. Il ne tue pas : il nettoie. Peu de spécimens humains peuvent en dire autant."},
+ {name:"la hyène", latin:"Crocuta crocuta", v:[50,70,30,90,80,-10,60,40,70,-10,-20],
+  desc:"Espèce injustement méprisée, que l’Institut réhabilite solennellement : la hyène vit en société complexe, hiérarchisée et d’une intelligence collective remarquable — ce n’est pas une charognarde, c’est une chasseuse redoutable dont le « rire » est en réalité un signal social d’une grande finesse."},
+ {name:"le cancrelat", latin:"Blatta orientalis", v:[-50,-30,20,-80,-10,-60,-70,-50,-70,-50,-50],
+  desc:"Espèce injustement méprisée, que l’Institut réhabilite solennellement : discret, nocturne et d’une résilience presque scandaleuse, le cancrelat survit là où des espèces bien plus présentables renoncent. Être un cancrelat, dans notre protocole, signifie d’abord être un survivant."},
+ {name:"le rhinocéros", latin:"Ceratotherium simum", v:[30,30,50,-80,60,40,30,50,90,70,30],
+  desc:"Espèce injustement méprisée, que l’Institut réhabilite solennellement : solitaire, territorial et peu tolérant à l’intrusion, le rhinocéros ne cherche pas la confrontation — mais sa charge défensive, lorsqu’elle survient, est d’une convaincante netteté. Il ne bluffe pas : il prévient, puis il avance."},
+ {name:"le rat", latin:"Rattus norvegicus", v:[30,70,60,40,30,-70,40,0,20,-50,-60],
+  desc:"Adaptable, intelligent et d’une mémoire des parcours remarquable : il explore, il teste, il retient les failles du système. Les villes humaines sont, pour lui, un simple changement d’habitat."},
+ {name:"l’araignée", latin:"Araneus diadematus", v:[-40,-20,80,-90,30,70,-30,20,50,-60,-50],
+  desc:"Architecte solitaire et patiente : elle construit un dispositif d’une précision géométrique, puis attend, immobile, que le monde vienne à elle. L’efficacité sans agitation."},
+ {name:"le serpent", latin:"Natrix natrix", v:[-60,0,60,-80,40,10,-20,30,60,-70,-60],
+  desc:"Discret, économe de ses mouvements et maître du masque : il n’annonce ni ses intentions ni sa présence. Sa mauvaise réputation dit plus de choses sur les autres espèces que sur lui."},
+ {name:"l’abeille", latin:"Apis mellifera", v:[10,80,30,80,-50,70,-60,-60,40,50,80],
+  desc:"Travailleuse infatigable d’une collectivité parfaitement réglée : chaque tâche a sa place, chaque place a sa tâche. Elle défendra la ruche au prix de sa vie — le fair-play poussé jusqu’au sacrifice."},
+ {name:"la pieuvre", latin:"Octopus vulgaris", v:[0,50,70,-70,20,-70,30,20,10,-40,-30],
+  desc:"Intelligence solitaire et curiosité de laboratoire : elle résout des problèmes, ouvre des bocaux et change d’apparence selon les circonstances. Trois cœurs, et pourtant aucun goût pour les réunions."},
+ {name:"le cheval", latin:"Equus ferus caballus", v:[40,70,20,70,-30,20,-10,-20,-10,60,60],
+  desc:"Animal de groupe sensible et loyal, qui fuit plutôt qu’il ne combat, mais dont la mémoire des traitements reçus est d’une fidélité absolue — dans les deux sens."}
+];
+
+/* ============ État ============ */
+var answers = new Array(QUESTIONS.length).fill(null);
+var current = 0;
+var lastResult = null;
+
+var $ = function(id){return document.getElementById(id);};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+/* Aperçu des axes sur l’accueil */
+$("axes-preview").innerHTML = AXES.map(function(a){
+  return '<div class="axis-chip"><b>'+esc(a.name)+'</b><span>'+esc(a.neg)+' ↔ '+esc(a.pos)+'</span></div>';
+}).join("");
+
+/* ============ Questionnaire ============ */
+function show(id){
+  ["screen-home","screen-quiz","screen-result"].forEach(function(s){
+    $(s).classList.toggle("hidden", s!==id);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  var sec = SECTIONS[q.sec];
+  $("progress-label").textContent = "Question "+(current+1)+" sur "+QUESTIONS.length;
+  $("progress-section").textContent = sec.num+" — "+sec.title;
+  var done = answers.filter(function(a){return a!==null;}).length;
+  $("progress-fill").style.width = (done/QUESTIONS.length*100)+"%";
+  $("progressbar").setAttribute("aria-valuenow", done);
+  $("section-num").textContent = sec.num+" / IV";
+  $("section-title").textContent = sec.title;
+  $("section-desc").textContent = sec.desc;
+  $("q-type").textContent = q.type==="s" ? "Énoncé nº "+(current+1)+" — dans quelle mesure est-ce vous ?"
+                                         : "Situation d’observation nº "+(current+1);
+  $("q-text").textContent = q.t;
+  $("q-hint").textContent = q.type==="s"
+    ? "Répondez spontanément : le spécimen qui réfléchit trop longtemps fausse gravement nos données."
+    : "Choisissez la réaction la plus proche de la vôtre, même si elle n’est pas celle que vous montreriez à la tribu.";
+
+  var labels = q.type==="s" ? SCALE : q.opts.map(function(o){return o.t;});
+  var box = $("q-options");
+  box.className = "options" + (q.type==="s" ? " scale" : "");
+  box.innerHTML = "";
+  labels.forEach(function(label,i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.setAttribute("role","radio");
+    b.setAttribute("aria-checked", answers[current]===i ? "true" : "false");
+    var mark = q.type==="s" ? String(i+1) : "ABCD"[i];
+    b.innerHTML = '<span class="mark" aria-hidden="true">'+mark+'</span><span>'+esc(label)+'</span>';
+    b.addEventListener("click", function(){
+      answers[current] = i;
+      renderQuestion();
+    });
+    box.appendChild(b);
+  });
+
+  $("btn-back").disabled = current===0;
+  $("btn-back").style.visibility = current===0 ? "hidden" : "visible";
+  var next = $("btn-next");
+  next.disabled = answers[current]===null;
+  next.textContent = current===QUESTIONS.length-1 ? "Révéler mon profil sauvage ✦" : "Continuer →";
+}
+
+$("btn-start").addEventListener("click", function(){ current=0; show("screen-quiz"); renderQuestion(); });
+$("btn-back").addEventListener("click", function(){ if(current>0){ current--; renderQuestion(); }});
+$("btn-next").addEventListener("click", function(){
+  if(answers[current]===null) return;
+  if(current<QUESTIONS.length-1){ current++; renderQuestion(); }
+  else { computeAndShow(); }
+});
+document.addEventListener("keydown", function(e){
+  if(!$("legal-overlay").classList.contains("hidden")) return;
+  if($("screen-quiz").classList.contains("hidden")) return;
+  var q = QUESTIONS[current];
+  var n = q.type==="s" ? 5 : 4;
+  var idx = "12345".indexOf(e.key);
+  if(idx>=0 && idx<n){ answers[current]=idx; renderQuestion(); }
+  else if(e.key==="Enter" && answers[current]!==null){ $("btn-next").click(); }
+});
+
+/* ============ Scoring ============ */
+function rawScores(ans){
+  var raw = AXES.map(function(){return 0;});
+  QUESTIONS.forEach(function(q,qi){
+    var a = ans[qi];
+    if(a===null) return;
+    if(q.type==="s"){
+      var v = a-2;               /* 1→-2 … 5→+2 */
+      if(q.rev) v = -v;
+      raw[AX[q.axis]] += v;
+    } else {
+      var s = q.opts[a].s;
+      Object.keys(s).forEach(function(k){ raw[AX[k]] += s[k]; });
+    }
+  });
+  return raw;
+}
+/* bornes théoriques par axe, calculées sur l’ensemble des réponses possibles */
+function axisBounds(){
+  var min = AXES.map(function(){return 0;}), max = AXES.map(function(){return 0;});
+  QUESTIONS.forEach(function(q){
+    var contribs = [];
+    if(q.type==="s"){
+      for(var i=0;i<5;i++){ var v=i-2; if(q.rev)v=-v; var c={}; c[q.axis]=v; contribs.push(c); }
+    } else {
+      contribs = q.opts.map(function(o){return o.s;});
+    }
+    AXES.forEach(function(ax,ai){
+      var vals = contribs.map(function(c){return c[ax.id]||0;});
+      min[ai] += Math.min.apply(null,vals);
+      max[ai] += Math.max.apply(null,vals);
+    });
+  });
+  return {min:min,max:max};
+}
+var BOUNDS = axisBounds();
+function normalize(raw){
+  /* chaque axe est mesuré par 3 items valant au plus 2 points : 6 points = 100.
+     Les points secondaires des situations peuvent faire saturer l’échelle. */
+  return raw.map(function(v){
+    return Math.max(-100, Math.min(100, Math.round(v/6*100)));
+  });
+}
+function band(v){ return v>=34 ? 1 : (v<=-34 ? -1 : 0); }
+
+function temperamentOf(sc){
+  var key = (sc[AX.E]>=0?"+":"-") + (sc[AX.A]>=0?"+":"-") + (sc[AX.R]>=0?"+":"-");
+  return TEMPERAMENTS[key];
+}
+
+function verdictOf(sc, temp){
+  var social = band(sc[AX.S])===1 ? "de meute" : band(sc[AX.S])===-1 ? "solitaire" : "à géométrie sociale variable";
+  var socialLatin = band(sc[AX.S])===1 ? "gregarius" : band(sc[AX.S])===-1 ? "solitarius" : "variabilis";
+  var values = band(sc[AX.M])===1 ? "conquérant" : band(sc[AX.M])===-1 ? "gardien de l’harmonie" : "arbitre des valeurs";
+  var valuesLatin = band(sc[AX.M])===1 ? "conquisitor" : band(sc[AX.M])===-1 ? "harmonicus" : "arbiter";
+  var uncert = band(sc[AX.U])===1 ? "gardien des règles" : band(sc[AX.U])===-1 ? "explorateur de l’incertitude" : "négociateur du flou";
+  var uncertLatin = band(sc[AX.U])===1 ? "regulatus" : band(sc[AX.U])===-1 ? "explorator" : "negotiator";
+
+  /* posture : trait marqué le plus saillant */
+  var postureCands = [
+    {v:sc[AX.I],  pos:"insolent",        neg:"déférent",     latinPos:"insolens",    latinNeg:"deferens"},
+    {v:sc[AX.AR], pos:"sûr de sa supériorité", neg:"humble", latinPos:"superbus",    latinNeg:"humilis"},
+    {v:sc[AX.AG], pos:"combattif",       neg:"pacifique",    latinPos:"pugnax",      latinNeg:"pacificus"}
+  ].sort(function(a,b){return Math.abs(b.v)-Math.abs(a.v);});
+  var p = postureCands[0];
+  var posture = band(p.v)===1 ? p.pos : band(p.v)===-1 ? p.neg : "de posture mesurée";
+  var postureLatin = band(p.v)===1 ? p.latinPos : band(p.v)===-1 ? p.latinNeg : "moderatus";
+
+  var ethics;
+  if(band(sc[AX.F])===1 && band(sc[AX.P])===1) ethics = "franc et loyal";
+  else if(band(sc[AX.F])===-1 && band(sc[AX.P])===-1) ethics = "masqué et opportuniste";
+  else if(band(sc[AX.F])===1) ethics = "franc avant tout";
+  else if(band(sc[AX.P])===1) ethics = "loyal aux règles du jeu";
+  else if(band(sc[AX.F])===-1) ethics = "diplomate jusqu’au masque";
+  else if(band(sc[AX.P])===-1) ethics = "négociateur de règles";
+  else ethics = "d’éthique circonstancielle";
+  var ethicsLatin = band(sc[AX.P])===1 ? "fidelis" : band(sc[AX.F])===1 ? "francus" : band(sc[AX.P])===-1 ? "opportunista" : "circumstantialis";
+
+  return {
+    title: "Sauvage "+temp.name+" "+social+", "+values+", "+uncert+", "+posture+" mais "+ethics,
+    latin: "Homo "+temp.latin+" "+socialLatin+" "+uncertLatin+" "+postureLatin+" "+ethicsLatin,
+    social:social, values:values, uncert:uncert, posture:posture, ethics:ethics
+  };
+}
+
+function nearestAnimals(sc){
+  var maxDist = Math.sqrt(AXES.length * 200 * 200);
+  return ANIMALS.map(function(an){
+    var d2 = 0;
+    an.v.forEach(function(v,i){ var d = v - sc[i]; d2 += d*d; });
+    var dist = Math.sqrt(d2);
+    return {animal:an, dist:dist, pct:Math.round((1 - dist/maxDist)*100)};
+  }).sort(function(a,b){return a.dist-b.dist;});
+}
+
+function commonPoints(sc, an){
+  var diffs = AXES.map(function(ax,i){
+    return {ax:ax, i:i, diff:Math.abs(an.v[i]-sc[i]), user:sc[i]};
+  }).sort(function(a,b){return a.diff-b.diff;});
+  return diffs.slice(0,3).map(function(d){
+    var pole = band(d.user)===1 ? d.ax.pos : band(d.user)===-1 ? d.ax.neg : "position intermédiaire";
+    return "<b>"+esc(d.ax.name)+"</b> : "+esc(pole)+" (vous : "+(d.user>0?"+":"")+d.user+" ; l’animal : "+(an.v[d.i]>0?"+":"")+an.v[d.i]+")";
+  });
+}
+
+function radarSVG(sc){
+  var cx=170, cy=160, R=118, n=AXES.length;
+  function pt(i,r){
+    var ang = -Math.PI/2 + i*2*Math.PI/n;
+    return [cx + r*Math.cos(ang), cy + r*Math.sin(ang)];
+  }
+  var out = '<svg viewBox="0 0 340 330" width="100%" role="img" aria-label="Graphique radar des onze axes" style="max-width:380px;display:block;margin:0 auto">';
+  [0.25,0.5,0.75,1].forEach(function(f){
+    var pts = AXES.map(function(_,i){return pt(i,R*f).join(",");}).join(" ");
+    out += '<polygon points="'+pts+'" fill="none" stroke="#cfc7f5" stroke-width="1"/>';
+  });
+  AXES.forEach(function(ax,i){
+    var p = pt(i,R), lp = pt(i,R+22);
+    out += '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#e6e2fb"/>';
+    var anchor = Math.abs(lp[0]-cx)<18 ? "middle" : (lp[0]>cx ? "start" : "end");
+    out += '<text x="'+lp[0]+'" y="'+(lp[1]+4)+'" font-size="11" fill="#2b1e7a" text-anchor="'+anchor+'" font-family="Georgia,serif">'+esc(ax.id)+'</text>';
+  });
+  var pts = sc.map(function(v,i){ return pt(i, R*(v+100)/200).join(","); }).join(" ");
+  out += '<polygon points="'+pts+'" fill="rgba(18,128,90,.32)" stroke="#0e5a3c" stroke-width="2.5"/>';
+  sc.forEach(function(v,i){
+    var p = pt(i, R*(v+100)/200);
+    out += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#0a2a8f"/>';
+  });
+  out += '</svg>';
+  out += '<p class="small center">Le centre correspond à −100, le bord extérieur à +100. Codes : ' +
+    AXES.map(function(a){return a.id+" = "+a.name.split(" (")[0];}).join(" · ") + '.</p>';
+  return out;
+}
+
+function dangerOf(sc){
+  var d = (Math.max(0,sc[AX.AG]) + Math.max(0,sc[AX.I])*0.6 + Math.max(0,sc[AX.AR])*0.5 + Math.max(0,sc[AX.E])*0.4) / 2.5;
+  return Math.max(1, Math.min(5, Math.round(d/20)+ (d>4?1:0) ));
+}
+function dangerHTML(n){
+  var s = '<span class="danger" aria-label="Niveau de dangerosité : '+n+' sur 5">';
+  for(var i=1;i<=5;i++) s += i<=n ? "◆" : '<span class="off">◆</span>';
+  return s + "</span> " + n + " / 5";
+}
+var DANGER_TXT = ["","inoffensif, sauf pour les formulaires","faible : grogne plus qu’il ne mord","modéré : ne pas empiéter sur le territoire","élevé : la tribu est priée de prendre des notes","maximal : l’Institut recommande une distance respectueuse"];
+
+function compatOf(sc){
+  var bits = [];
+  bits.push(band(sc[AX.S])===1
+    ? "S’épanouit au contact des spécimens de meute et des grandes réunions de tribu ; dépérit en isolement prolongé."
+    : band(sc[AX.S])===-1
+    ? "S’épanouit auprès de quelques proches choisis et des spécimens respectueux des grottes d’autrui ; supporte mal les meutes bruyantes."
+    : "S’adapte à la meute comme à la retraite, pourvu qu’on le laisse alterner.");
+  bits.push(band(sc[AX.F])===1
+    ? "Apprécie les interlocuteurs francs ; les compliments non pensés le mettent en alerte."
+    : band(sc[AX.F])===-1
+    ? "Évolue avec aisance parmi les diplomates et les porteurs de masque social."
+    : "Tolère franchise et diplomatie, selon la saison.");
+  bits.push(band(sc[AX.U])===1
+    ? "Compatibilité maximale avec les gardiens des règles ; friction probable avec les explorateurs de l’incertitude."
+    : band(sc[AX.U])===-1
+    ? "Compatibilité maximale avec les explorateurs de l’incertitude ; friction probable avec les gardiens des règles."
+    : "Peut cohabiter avec gardiens des règles comme avec explorateurs, moyennant quelques négociations.");
+  return bits.join(" ");
+}
+function adviceOf(sc){
+  var bits = [];
+  if(band(sc[AX.AG])===1) bits.push("annoncer clairement les limites de son territoire avant qu’il ne les défende");
+  if(band(sc[AX.I])===1) bits.push("ne jamais lui attribuer publiquement l’erreur d’un autre");
+  if(band(sc[AX.AR])===1) bits.push("reconnaître sa compétence avant de la discuter");
+  if(band(sc[AX.S])===-1) bits.push("respecter ses retraites dans sa grotte");
+  if(band(sc[AX.U])===1) bits.push("lui fournir des règles claires, annexes comprises");
+  if(band(sc[AX.U])===-1) bits.push("lui laisser des zones d’improvisation");
+  if(band(sc[AX.R])===1) bits.push("se souvenir qu’il se souvient de tout");
+  if(band(sc[AX.P])===1) bits.push("ne jamais lui proposer de gagner en trichant");
+  if(!bits.length) bits.push("l’observer avec bienveillance et le nourrir à heures régulières");
+  return "Pour coexister avec ce spécimen : " + bits.slice(0,3).join(" ; ") + ".";
+}
+
+/* ============ Résultat ============ */
+function computeAndShow(){
+  var sc = normalize(rawScores(answers));
+  var temp = temperamentOf(sc);
+  var verdict = verdictOf(sc, temp);
+  var ranked = nearestAnimals(sc);
+  var best = ranked[0], second = ranked[1];
+  var code = AXES.map(function(a,i){ return a.id+(sc[i]>=0?"+":"−")+Math.abs(sc[i]); }).join(" · ");
+  var danger = dangerOf(sc);
+  lastResult = {sc:sc, temp:temp, verdict:verdict, best:best, second:second, code:code, danger:danger};
+
+  var bars = AXES.map(function(ax,i){
+    var v = sc[i];
+    var left = v>=0 ? 50 : 50+v/2;
+    var width = Math.abs(v)/2;
+    var interp = band(v)===1 ? ax.posTxt : band(v)===-1 ? ax.negTxt : ax.midTxt;
+    return '<div class="bar-row">' +
+      '<div class="bar-head"><b>'+esc(ax.name)+'</b><span class="val">'+(v>0?"+":"")+v+' / 100</span></div>' +
+      '<div class="bar"><i style="left:'+left+'%;width:'+Math.max(width,1.5)+'%"></i></div>' +
+      '<div class="bar-poles"><span>'+esc(ax.neg)+'</span><span>'+esc(ax.pos)+'</span></div>' +
+      '<p class="interp">'+esc(interp)+'</p></div>';
+  }).join("");
+
+  var commons = commonPoints(sc, best.animal).map(function(c){return "<div>"+c+"</div>";}).join("");
+
+  $("screen-result").innerHTML =
+    '<div class="stamp">Observation<br>terminée</div>' +
+    '<div class="verdict">' +
+      '<div class="proto">Fiche d’observation nº SVG-'+String(Math.abs(sc.reduce(function(a,b){return a+b;},0))+1000)+' — Institut de Sauvagologie Comparée</div>' +
+      '<h2>'+esc(verdict.title)+'</h2>' +
+      '<div class="latin">'+esc(verdict.latin)+'</div>' +
+      '<div><span class="code">Code caractérologique : '+esc(code)+'</span></div>' +
+    '</div>' +
+
+    '<div class="grid2" style="margin-top:24px">' +
+      '<section class="panel"><h3>Tempérament de base : '+esc(temp.name)+'</h3>' +
+        '<p>'+esc(temp.desc)+'</p>' +
+        '<dl class="facts">' +
+          '<dt>Habitat naturel</dt><dd>'+esc(temp.habitat)+'</dd>' +
+          '<dt>Cri caractéristique</dt><dd>'+esc(temp.cri)+'</dd>' +
+          '<dt>Niveau de dangerosité</dt><dd>'+dangerHTML(danger)+' — '+DANGER_TXT[danger]+'.</dd>' +
+        '</dl></section>' +
+      '<section class="panel"><h3>Profil vectoriel (11 axes)</h3>'+radarSVG(sc)+'</section>' +
+    '</div>' +
+
+    '<section class="panel" style="margin-top:18px"><h3>Mesures détaillées du spécimen</h3>'+bars+'</section>' +
+
+    '<div class="grid2" style="margin-top:18px">' +
+      '<section class="panel"><h3>Compatibilités observées</h3><p>'+esc(compatOf(sc))+'</p></section>' +
+      '<section class="panel"><h3>Conseil de coexistence</h3><p>'+esc(adviceOf(sc))+'</p>' +
+      '<p class="small">Verdict composé : tempérament '+esc(temp.name)+', mode social « '+esc(verdict.social)+' », valeurs « '+esc(verdict.values)+' », rapport à l’incertitude « '+esc(verdict.uncert)+' », posture « '+esc(verdict.posture)+' », éthique « '+esc(verdict.ethics)+' ».</p></section>' +
+    '</div>' +
+
+    '<section class="animal">' +
+      '<div class="proto">Conclusion du protocole — animal réel le plus proche</div>' +
+      '<h3>'+esc(best.animal.name.charAt(0).toUpperCase()+best.animal.name.slice(1))+'</h3>' +
+      '<div class="latin">'+esc(best.animal.latin)+'</div>' +
+      '<div class="proximity"><span class="pct">'+best.pct+'&nbsp;%</span>' +
+        '<div class="bar"><i style="width:'+best.pct+'%"></i></div>' +
+        '<span>proximité comportementale estimée<br><small>(distance sauvagologique minimale parmi 24 espèces)</small></span></div>' +
+      '<p>'+esc(best.animal.desc)+'</p>' +
+      '<p><strong>Points communs les plus nets entre vous et '+esc(best.animal.name)+' :</strong></p>' +
+      '<div class="common">'+commons+'</div>' +
+      '<p class="small" style="color:#d7f2e3;margin-top:16px">Second candidat au classement de l’Institut : '+esc(second.animal.name)+' ('+second.pct+'&nbsp;%). L’écart entre les deux espèces tient parfois à une seule saison.</p>' +
+    '</section>' +
+
+    '<div class="actions">' +
+      '<button class="btn" id="btn-copy" type="button">Copier le résumé du résultat</button>' +
+      '<button class="btn ghost" id="btn-restart" type="button">Refaire le test</button>' +
+      '<button class="btn ghost" id="btn-review" type="button">Revoir mes réponses</button>' +
+    '</div>' +
+    '<p class="small center" style="margin-top:16px">Protocole de divertissement pseudo-scientifique : ni diagnostic psychologique, ni classification officielle de l’espèce humaine.</p>';
+
+  show("screen-result");
+
+  $("btn-restart").addEventListener("click", function(){
+    answers = new Array(QUESTIONS.length).fill(null);
+    current = 0; show("screen-quiz"); renderQuestion();
+  });
+  $("btn-review").addEventListener("click", function(){
+    current = 0; show("screen-quiz"); renderQuestion();
+  });
+  $("btn-copy").addEventListener("click", copySummary);
+}
+
+function summaryText(){
+  var r = lastResult;
+  var lines = [
+    "Quel sauvage êtes-vous ? — Institut de Sauvagologie Comparée",
+    "Verdict : " + r.verdict.title,
+    "Nom latin : " + r.verdict.latin,
+    "Tempérament (Heymans–Le Senne) : " + r.temp.name,
+    "Code caractérologique : " + r.code,
+    "Scores : " + AXES.map(function(a,i){return a.name.split(" (")[0]+" "+(r.sc[i]>0?"+":"")+r.sc[i];}).join(" ; "),
+    "Animal réel le plus proche : " + r.best.animal.name + " (" + r.best.animal.latin + ") — proximité comportementale " + r.best.pct + " %",
+    "Niveau de dangerosité : " + r.danger + " / 5",
+    "(Protocole de divertissement pseudo-scientifique, sans valeur de diagnostic.)"
+  ];
+  return lines.join("\n");
+}
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+function copySummary(){
+  var txt = summaryText();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("Résumé copié : la tribu peut être informée."); }
+    catch(e){ toast("Copie impossible ici : sélectionnez le texte de la fiche."); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){
+      toast("Résumé copié : la tribu peut être informée.");
+    }, fallback);
+  } else fallback();
+}
+
+/* ============ Mentions légales (modale) ============ */
+var legalLastFocus = null;
+function openLegal(){
+  legalLastFocus = document.activeElement;
+  $("legal-overlay").classList.remove("hidden");
+  document.body.classList.add("modal-open");
+  $("legal-modal").scrollTop = 0;
+  $("btn-legal-close").focus();
+}
+function closeLegal(){
+  $("legal-overlay").classList.add("hidden");
+  document.body.classList.remove("modal-open");
+  if(legalLastFocus && legalLastFocus.focus) legalLastFocus.focus();
+}
+$("btn-legal").addEventListener("click", openLegal);
+$("btn-legal-close").addEventListener("click", closeLegal);
+$("btn-legal-ok").addEventListener("click", closeLegal);
+$("legal-overlay").addEventListener("click", function(e){
+  if(e.target === $("legal-overlay")) closeLegal();
+});
+$("legal-overlay").addEventListener("keydown", function(e){
+  if(e.key === "Escape"){ e.preventDefault(); closeLegal(); return; }
+  if(e.key !== "Tab") return;
+  var focusables = $("legal-modal").querySelectorAll('button, a[href]');
+  if(!focusables.length) return;
+  var first = focusables[0], last = focusables[focusables.length-1];
+  if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+});
+</script>
+</body>
+</html>
